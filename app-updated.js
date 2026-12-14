@@ -3,6 +3,183 @@
 
 // Portfolio Website JavaScript
 
+const GITHUB_USER = 'MujtabaF';
+const REPOS_EXCLUDE = new Set(['MujtabaF']);
+
+/** Shown when GitHub's API returns an empty description (keeps cards useful at job fairs). */
+const REPO_DESCRIPTION_HINTS = {
+    Enerlytics: 'Hackathon codebase for renewable-energy analytics, dashboards, and forecasting workflows.',
+    'Emergency-Reporting-Service': 'CMPT 272 team project: web-based emergency reporting and map-backed monitoring.',
+    'Neura-Linker': 'Python project for structured scripts, tooling, and experimentation—see README on GitHub.',
+    'Data-Jam': 'DSSS DataJam submission: data pipelines, ML, and presentation assets for energy forecasting.',
+    'Mujtaba-Portfolio': 'Deployable portfolio site (HTML/CSS/JS) — precursor or variant of this presentation.',
+    'Kidney-Net': 'Exploring deep learning for medical-imaging style workflows in Python.'
+};
+
+const GITHUB_REPOS_FALLBACK = [
+    { name: 'Egg-Catcher', html_url: 'https://github.com/MujtabaF/Egg-Catcher', description: 'Catch falling eggs with score and lives — Python / Tkinter.', language: 'Python', pushed_at: '2026-03-23T16:16:45Z', stargazers_count: 0 },
+    { name: 'Playlist', html_url: 'https://github.com/MujtabaF/Playlist', description: 'Playlist class using a linked list and dynamic array for songs.', language: 'C++', pushed_at: '2026-03-23T16:16:44Z', stargazers_count: 0 },
+    { name: 'Hospital-Management-System', html_url: 'https://github.com/MujtabaF/Hospital-Management-System', description: 'Bed allocation, resource tracking, staff and pricing in C++.', language: 'C++', pushed_at: '2026-03-23T16:16:42Z', stargazers_count: 0 },
+    { name: 'Mujtaba-Portfolio', html_url: 'https://github.com/MujtabaF/Mujtaba-Portfolio', description: 'Earlier portfolio deployment; related front-end/CSS work.', language: 'CSS', pushed_at: '2026-03-23T16:16:39Z', stargazers_count: 0 },
+    { name: 'Emergency-Reporting-Service', html_url: 'https://github.com/MujtabaF/Emergency-Reporting-Service', description: 'Web emergency reporting and monitoring (CMPT 272 team project).', language: 'JavaScript', pushed_at: '2026-03-23T16:16:31Z', stargazers_count: 0 },
+    { name: 'Neura-Linker', html_url: 'https://github.com/MujtabaF/Neura-Linker', description: 'Python project for structured experimentation and tooling.', language: 'Python', pushed_at: '2026-03-23T16:16:29Z', stargazers_count: 0 },
+    { name: 'Enerlytics', html_url: 'https://github.com/MujtabaF/Enerlytics', description: 'Renewable energy / analytics hackathon codebase.', language: 'HTML', pushed_at: '2026-03-23T16:16:26Z', stargazers_count: 0 },
+    { name: 'Kidney-Net', html_url: 'https://github.com/MujtabaF/Kidney-Net', description: 'Deep learning exploration for medical imaging workflows.', language: 'Python', pushed_at: '2026-01-06T23:28:21Z', stargazers_count: 0 },
+    { name: 'Data-Jam', html_url: 'https://github.com/MujtabaF/Data-Jam', description: 'DSSS DataJam winning renewable forecasting work.', language: 'HTML', pushed_at: '2025-10-26T01:35:24Z', stargazers_count: 2 },
+    { name: 'Store-Inventory', html_url: 'https://github.com/MujtabaF/Store-Inventory', description: 'Demo of updating store inventory.', language: 'Python', pushed_at: '2024-06-16T04:53:44Z', stargazers_count: 0 },
+    { name: 'Rock-Paper-and-Scissors', html_url: 'https://github.com/MujtabaF/Rock-Paper-and-Scissors', description: 'Classic RPS vs the computer.', language: 'Python', pushed_at: '2024-06-16T04:48:05Z', stargazers_count: 0 },
+    { name: 'Snap-Game', html_url: 'https://github.com/MujtabaF/Snap-Game', description: 'Two-player reaction game with colours.', language: 'Python', pushed_at: '2024-06-16T04:47:00Z', stargazers_count: 0 },
+    { name: 'Matchmaker', html_url: 'https://github.com/MujtabaF/Matchmaker', description: 'Match-the-items puzzle in Python.', language: 'Python', pushed_at: '2024-06-16T04:42:34Z', stargazers_count: 0 },
+    { name: 'Python-Snake-Game', html_url: 'https://github.com/MujtabaF/Python-Snake-Game', description: 'Classic snake using Python libraries.', language: 'Python', pushed_at: '2024-06-16T04:32:40Z', stargazers_count: 0 }
+];
+
+function repoFilterCategories(repo) {
+    const name = (repo.name || '').toLowerCase();
+    const desc = (repo.description || '').toLowerCase();
+    const lang = (repo.language || '').toLowerCase();
+    const blob = `${name} ${desc}`;
+    const tags = new Set();
+    if (/kidney|neura|data-jam|enerlytics|forecast|renewable|machine learning|xgboost|prophet|data jam/i.test(blob)) tags.add('ml');
+    if (lang === 'javascript' || lang === 'html' || lang === 'css' || /emergency|reporting|portfolio/.test(name)) tags.add('web');
+    if (lang === 'c++' || /hospital-management|playlist/.test(name)) tags.add('systems');
+    if (lang === 'python' || /python/.test(name)) tags.add('python');
+    if (/egg|snake|snap|matchmaker|rock-paper|scissors|catcher|game/.test(name)) tags.add('games');
+    return Array.from(tags);
+}
+
+function formatRepoDate(iso) {
+    if (!iso) return '';
+    try {
+        return new Date(iso).toLocaleDateString(undefined, { year: 'numeric', month: 'short' });
+    } catch {
+        return '';
+    }
+}
+
+function buildRepoCard(repo) {
+    const cats = repoFilterCategories(repo);
+    const catAttr = ['all', ...cats].join(' ');
+    const hint = REPO_DESCRIPTION_HINTS[repo.name];
+    const raw = (repo.description && repo.description.trim()) || (hint && hint.trim()) || '';
+    const desc = raw || 'Open the repo on GitHub for the README and source.';
+    const lang = repo.language || '—';
+
+    const a = document.createElement('a');
+    a.className = 'repo-card fade-in';
+    a.href = repo.html_url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.dataset.categories = catAttr;
+
+    const top = document.createElement('div');
+    top.className = 'repo-card__top';
+    const h = document.createElement('h4');
+    h.className = 'repo-card__name';
+    h.textContent = repo.name;
+    const langEl = document.createElement('span');
+    langEl.className = 'repo-card__lang';
+    langEl.textContent = lang;
+    top.appendChild(h);
+    top.appendChild(langEl);
+
+    const p = document.createElement('p');
+    p.className = 'repo-card__desc';
+    p.textContent = desc;
+
+    const meta = document.createElement('div');
+    meta.className = 'repo-card__meta';
+    const updated = formatRepoDate(repo.pushed_at);
+    if (updated) {
+        const u = document.createElement('span');
+        u.textContent = `Updated ${updated}`;
+        meta.appendChild(u);
+    }
+    if (repo.stargazers_count > 0) {
+        const s = document.createElement('span');
+        s.textContent = `★ ${repo.stargazers_count}`;
+        meta.appendChild(s);
+    }
+    if (repo.forks_count > 0) {
+        const f = document.createElement('span');
+        f.textContent = `Forks ${repo.forks_count}`;
+        meta.appendChild(f);
+    }
+
+    a.appendChild(top);
+    a.appendChild(p);
+    a.appendChild(meta);
+    return a;
+}
+
+function wireRepoFilters(grid) {
+    const buttons = document.querySelectorAll('.filter-btn');
+    if (!buttons.length || !grid) return;
+
+    function apply(filter) {
+        grid.querySelectorAll('.repo-card').forEach((card) => {
+            const set = card.dataset.categories.split(/\s+/).filter(Boolean);
+            const show = filter === 'all' || set.includes(filter);
+            card.style.display = show ? '' : 'none';
+        });
+    }
+
+    buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const f = btn.getAttribute('data-filter') || 'all';
+            buttons.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+            apply(f);
+        });
+    });
+}
+
+function observeRepoCards(grid) {
+    if (!('IntersectionObserver' in window) || !grid) return;
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+    );
+    grid.querySelectorAll('.repo-card').forEach((el) => observer.observe(el));
+}
+
+function loadGithubRepos() {
+    const grid = document.getElementById('githubReposGrid');
+    const status = document.getElementById('githubReposStatus');
+    if (!grid) return;
+
+    function render(repos, usedFallback) {
+        grid.innerHTML = '';
+        repos
+            .filter((r) => r && r.name && !REPOS_EXCLUDE.has(r.name))
+            .sort((a, b) => new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0))
+            .forEach((repo) => grid.appendChild(buildRepoCard(repo)));
+        grid.setAttribute('aria-busy', 'false');
+        if (status) {
+            status.textContent = usedFallback
+                ? 'Showing a local snapshot (GitHub API unavailable). Refresh later for live metadata.'
+                : '';
+        }
+        wireRepoFilters(grid);
+        observeRepoCards(grid);
+    }
+
+    fetch(`https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=updated`)
+        .then((res) => {
+            if (!res.ok) throw new Error('bad status');
+            return res.json();
+        })
+        .then((data) => {
+            if (!Array.isArray(data)) throw new Error('not array');
+            render(data, false);
+        })
+        .catch(() => {
+            render(GITHUB_REPOS_FALLBACK, true);
+        });
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     // Mobile Navigation Toggle
     const navToggle = document.getElementById('navToggle');
@@ -13,6 +190,8 @@ document.addEventListener('DOMContentLoaded', function() {
     navToggle.addEventListener('click', function() {
         navMenu.classList.toggle('active');
         navToggle.classList.toggle('active');
+        const isExpanded = navToggle.classList.contains('active');
+        navToggle.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
     });
 
     // Close mobile menu when clicking on a link
@@ -20,6 +199,7 @@ document.addEventListener('DOMContentLoaded', function() {
         link.addEventListener('click', function() {
             navMenu.classList.remove('active');
             navToggle.classList.remove('active');
+            navToggle.setAttribute('aria-expanded', 'false');
         });
     });
 
@@ -83,7 +263,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Scroll animations
     function animateOnScroll() {
-        const elements = document.querySelectorAll('.timeline__item, .project__card, .skill__category, .education__item, .award__item');
+        const elements = document.querySelectorAll('.timeline__item, .project__card, .repo-card, .skill__category, .education__item, .award__item');
         
         elements.forEach(element => {
             const elementTop = element.getBoundingClientRect().top;
@@ -97,14 +277,15 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Initialize scroll animations
     function initScrollAnimations() {
-        const elements = document.querySelectorAll('.timeline__item, .project__card, .skill__category, .education__item, .award__item');
+        const elements = document.querySelectorAll('.timeline__item, .project__card, .repo-card, .skill__category, .education__item, .award__item');
         elements.forEach(element => {
             element.classList.add('fade-in');
         });
     }
 
-    // Contact form handling with proper validation
+    // Contact form handling with proper validation (guarded in case form is removed)
     const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
     contactForm.addEventListener('submit', function(e) {
         e.preventDefault();
         
@@ -157,6 +338,7 @@ document.addEventListener('DOMContentLoaded', function() {
             submitBtn.disabled = false;
         }, 1500);
     });
+    }
 
     // Form validation helper functions
     function isValidEmail(email) {
@@ -230,8 +412,13 @@ document.addEventListener('DOMContentLoaded', function() {
             "Building Secure & Innovative Solutions"
         ];
         
-        const taglineElement = document.querySelector('.hero__subtitle');
+        const taglineElement = document.querySelector('.hero__dynamic');
         if (!taglineElement) return;
+
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            taglineElement.textContent = taglines[0];
+            return;
+        }
         
         let taglineIndex = 0;
         let charIndex = 0;
@@ -320,6 +507,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Parallax effect for floating shapes
     function initParallaxEffect() {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            return;
+        }
         const shapes = document.querySelectorAll('.shape');
         
         window.addEventListener('scroll', () => {
@@ -381,6 +571,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (!navMenu.contains(e.target) && !navToggle.contains(e.target)) {
             navMenu.classList.remove('active');
             navToggle.classList.remove('active');
+            navToggle.setAttribute('aria-expanded', 'false');
         }
     });
 
@@ -389,6 +580,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (e.key === 'Escape') {
             navMenu.classList.remove('active');
             navToggle.classList.remove('active');
+            navToggle.setAttribute('aria-expanded', 'false');
         }
     });
 
@@ -400,6 +592,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initParallaxEffect();
     showLoadingAnimation();
     initScrollProgress();
+    loadGithubRepos();
     
     // Initial call for scroll-based functions
     updateActiveNavLink();
@@ -422,7 +615,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }, observerOptions);
         
         // Observe all animatable elements
-        document.querySelectorAll('.timeline__item, .project__card, .skill__category, .education__item, .award__item').forEach(el => {
+        document.querySelectorAll('.timeline__item, .project__card, .repo-card, .skill__category, .education__item, .award__item').forEach(el => {
             observer.observe(el);
         });
     }
@@ -450,24 +643,18 @@ function handleThemeChange() {
 // Initialize theme handling
 handleThemeChange();
 
-// Performance optimization: Debounce scroll events
-function debounce(func, wait) {
-    let timeout;
-    return function executedFunction(...args) {
-        const later = () => {
-            clearTimeout(timeout);
-            func(...args);
-        };
-        clearTimeout(timeout);
-        timeout = setTimeout(later, wait);
-    };
+const openCert = document.getElementById('open-cert');
+if (openCert) {
+    openCert.addEventListener('click', function () {
+        const certUrl = 'DSSS DataJam Winner Certificate - Mujtaba Mohammed.png';
+        window.open(certUrl, '_blank');
+    });
 }
 
-// Replace direct scroll event listener with debounced version for better performance
-const debouncedScrollHandler = debounce(function() {
-    updateActiveNavLink();
-    updateHeaderBackground();
-    animateOnScroll();
-}, 10);
-
-window.addEventListener('scroll', debouncedScrollHandler);
+const openIbm = document.getElementById('open-ibm');
+if (openIbm) {
+    openIbm.addEventListener('click', function () {
+        const certUrl = 'DSSS DataJam Winner Certificate - Mujtaba Mohammed.png';
+        window.open(certUrl, '_blank');
+    });
+}

@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mujtaba Fatah Mohammed — CS @ SFU | Incoming IT Service Desk Analyst Co-op @ Pattison Food Group | Hackathon Winner | AI/ML & Full-Stack Developer">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#03080f" id="meta-theme-color">
+  <title>Mujtaba Fatah Mohammed</title>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mujtabafatah.netlify.app/">
+  <meta property="og:title" content="Mujtaba Fatah Mohammed — CS @ SFU · AI/ML">
+  <meta property="og:description" content="Incoming IT Service Desk Analyst Co-op @ Pattison Food Group. CS @ SFU concentrating in AI &amp; IT. DataJam winner, NASA Space Apps 2026, AI/ML and full-stack projects.">
+  <meta property="og:image" content="https://mujtabafatah.netlify.app/personal-pic.jpg">
+  <meta property="og:image:alt" content="Mujtaba Fatah Mohammed">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="Personal%20Logo.svg" sizes="any">
+  <link rel="shortcut icon" href="Personal%20Logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="Personal%20Logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Fira+Code:wght@300;400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portfolio-theme.css">
+  <script>
+    (function () {
+      var key = 'mujtaba-portfolio-theme';
+      var meta = document.getElementById('meta-theme-color');
+      function prefersLight() {
+        return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      }
+      function resolve() {
+        try {
+          var s = localStorage.getItem(key);
+          if (s === 'light' || s === 'dark') return s;
+        } catch (e) {}
+        return prefersLight() ? 'light' : 'dark';
+      }
+      function apply(t) {
+        if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
+        else document.documentElement.removeAttribute('data-theme');
+        if (meta) meta.setAttribute('content', t === 'light' ? '#f0f5fb' : '#03080f');
+      }
+      apply(resolve());
+    })();
+  </script>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="#hero" class="nav-logo nav-brand-wrap">
+    <img src="Personal Logo.svg" alt="" class="nav-logo-img" width="28" height="28">
+    muji
+  </a>
+  <div class="nav-end">
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#experience" class="nav-link">Experience</a></li>
+      <li><a href="#projects" class="nav-link">Projects</a></li>
+      <li><a href="#skills" class="nav-link">Skills</a></li>
+      <li><a href="#education" class="nav-link">Education</a></li>
+      <li><a href="#contact" class="nav-link nav-cta">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch theme" title="Light / dark theme">
+        <svg class="theme-toggle__sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="theme-toggle__moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" type="button">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="hero-grid container">
+    <div class="hero-left">
+      <p class="hero-eyebrow">👋 Hey, I'm</p>
+      <h1 class="hero-name">Mujtaba<br><span class="accent">Fatah Mohammed</span></h1>
+      <p class="hero-role">CS @ SFU · Concentrating in AI &amp; IT · Hackathon Winner · AI/ML</p>
+      <p class="hero-tagline">&gt; Incoming IT Service Desk Analyst Co-op @ Pattison Food Group · Jan 2027<span class="cursor"></span></p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn btn-primary">View My Work →</a>
+        <a href="Mujtaba_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Resume ↗</a>
+        <a href="#contact" class="btn btn-ghost">Contact</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-orb"></div>
+      <div class="hero-card" style="position:relative;z-index:1;">
+        <div class="hero-badge">🎉 Co-op · Jan 2027</div>
+        <div class="hero-photo">
+          <img src="personal-pic.jpg" alt="Mujtaba Fatah Mohammed" class="hero-photo-img" width="400" height="400" loading="eager">
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="hero-stat-num">1st</div><div class="hero-stat-label">DataJam 2025</div></div>
+          <div class="hero-stat"><div class="hero-stat-num">NASA</div><div class="hero-stat-label">Space Apps 2026</div></div>
+          <div class="hero-stat"><div class="hero-stat-num" data-count="20" data-suffix="+">0</div><div class="hero-stat-label">Projects shipped</div></div>
+          <div class="hero-stat"><div class="hero-stat-num" data-count="300" data-suffix="+">0</div><div class="hero-stat-label">Users in IT support</div></div>
+        </div>
+        <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);">
+          <div style="font-family:'Fira Code',monospace;font-size:.72rem;color:var(--muted);margin-bottom:.6rem;">// current_stack</div>
+          <div style="display:flex;flex-wrap:wrap;gap:.3rem;">
+            <span class="chip"><img src="icons/python.svg" alt="" class="chip-icon">Python</span>
+            <span class="chip"><img src="icons/pytorch.svg" alt="" class="chip-icon">PyTorch</span>
+            <span class="chip"><img src="icons/react.svg" alt="" class="chip-icon">React</span>
+            <span class="chip"><img src="icons/typescript.svg" alt="" class="chip-icon">TypeScript</span>
+            <span class="chip"><img src="icons/fastapi.svg" alt="" class="chip-icon">FastAPI</span>
+            <span class="chip"><img src="icons/threejs.svg" alt="" class="chip-icon icon-mono">Three.js</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <p class="section-label">About</p>
+    <div class="about-grid">
+      <div class="about-text fade-in-up">
+        <h2 class="section-title" style="margin-bottom:1.2rem;">Building things that <em>actually work</em></h2>
+        <p>I'm Mujtaba, but people call me <strong style="color:var(--cyan)">Muji</strong>. I'm a third-year Computer Science student at SFU concentrating in <strong style="color:var(--cyan)">AI &amp; IT</strong>, and I like building things people actually use: training models, wiring them into real apps, and shipping them. Recent work includes a lunar landing-site simulator built on real NASA terrain data, an AI study sidekick, and a real-time drowsiness detector.</p>
+        <p>In <strong style="color:var(--cyan)">January 2027</strong> I'm joining <strong style="color:var(--cyan)">Pattison Food Group</strong> as an IT Service Desk Analyst Co-op. I'm also the Software QA Lead at <strong style="color:var(--cyan)">Aveion Technologies</strong> and an open-source contributor with SFU's OS DEV club. Away from the keyboard I compete in badminton, and I bring the same discipline to code.</p>
+        <div class="about-chips">
+          <span class="chip">Machine Learning</span>
+          <span class="chip">Full-Stack Dev</span>
+          <span class="chip">IT Support</span>
+          <span class="chip">Open Source</span>
+          <span class="chip">Hackathons</span>
+        </div>
+      </div>
+      <div class="about-terminal fade-in-up" style="--delay:.2s">
+        <div class="terminal-bar">
+          <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+          <span style="font-family:'Fira Code',monospace;font-size:.72rem;color:var(--muted);margin-left:.5rem;">muji@sfu:~</span>
+        </div>
+        <div class="terminal-body">
+          <div><span class="t-prompt">muji@sfu</span><span class="t-cmd">:~$ cat about.json</span></div>
+          <div class="t-out">{</div>
+          <div class="t-out">&nbsp;&nbsp;"name": <span class="t-val">"Mujtaba Fatah Mohammed"</span>,</div>
+          <div class="t-out">&nbsp;&nbsp;"alias": <span class="t-val">"Muji"</span>,</div>
+          <div class="t-out">&nbsp;&nbsp;"university": <span class="t-val">"SFU, Burnaby BC"</span>,</div>
+          <div class="t-out">&nbsp;&nbsp;"grad": <span class="t-val">"June 2027"</span>,</div>
+          <div class="t-out">&nbsp;&nbsp;"concentration": <span class="t-val">"AI &amp; IT"</span>,</div>
+          <div class="t-out">&nbsp;&nbsp;"hackathons": <span class="t-num">3</span>, <span style="opacity:.6">// 1 win</span></div>
+          <div class="t-out">&nbsp;&nbsp;"languages": [<span class="t-val">"Python"</span>, <span class="t-val">"C++"</span>, <span class="t-val">"JS/TS"</span>, <span class="t-val">"Java"</span>],</div>
+          <div class="t-out">&nbsp;&nbsp;"next": <span class="t-val">"IT Service Desk Co-op @ Pattison Food Group"</span>,</div>
+          <div class="t-out">&nbsp;&nbsp;"starts": <span class="t-val">"Jan 2027"</span></div>
+          <div class="t-out">}</div>
+          <div style="margin-top:.5rem"><span class="t-prompt">muji@sfu</span><span class="t-cmd">:~$ <span class="cursor"></span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="container">
+    <p class="section-label">Experience</p>
+    <h2 class="section-title">Where I've <em>worked</em></h2>
+    <div class="exp-tabs">
+      <button type="button" class="exp-tab active" data-panel="technical">💼 Technical</button>
+      <button type="button" class="exp-tab" data-panel="other">🎯 Leadership</button>
+      <button type="button" class="exp-tab" data-panel="athletics">🏸 Athletics</button>
+    </div>
+    <div class="exp-panel active" id="panel-technical">
+      <div class="timeline">
+        <div class="tl-item fade-in-up">
+          <div class="tl-date">Jan 2027 – Upcoming</div>
+          <div class="tl-title">IT Service Desk Analyst Co-op <span class="tl-badge">Co-op</span></div>
+          <div class="tl-company">Pattison Food Group · Langley, BC</div>
+          <ul class="tl-list">
+            <li>Joining the IT team at <strong style="color:var(--cyan)">Canada's largest Western-based provider of food and health products</strong></li>
+            <li>Will troubleshoot hardware, application, and network issues to keep teams across the business running</li>
+            <li>Will collaborate with teams across the business, including software and data</li>
+          </ul>
+        </div>
+        <div class="tl-item fade-in-up">
+          <div class="tl-date">Feb 2026 – Present</div>
+          <div class="tl-title">Software Quality Assurance Lead <span class="tl-badge">QA</span></div>
+          <div class="tl-company">Aveion Technologies · Canada</div>
+          <ul class="tl-list">
+            <li>Own quality assurance across client projects, making sure <strong style="color:var(--cyan)">web applications and AI automation tools</strong> meet production standards</li>
+            <li>Develop and run test plans that make software releases more reliable</li>
+            <li>Built <strong style="color:var(--cyan)">automated test suites in Python</strong> and wired them into CI/CD pipelines to catch regressions early</li>
+          </ul>
+        </div>
+        <div class="tl-item fade-in-up">
+          <div class="tl-date">Fall 2026</div>
+          <div class="tl-title">Open Source Contributor <span class="tl-badge">Open Source</span></div>
+          <div class="tl-company">SFU Open Source Development Club · GitHub Bot + CI/CD</div>
+          <ul class="tl-list">
+            <li>Contributing to a TypeScript GitHub Action that uses an LLM to summarize pull requests, review code, and explain CI build failures</li>
+            <li>Added <code>upsertComment</code> so the bot keeps <strong style="color:var(--cyan)">one comment per PR that updates in place</strong> instead of posting a new one on every push (<a href="https://github.com/sfuosdev/Github-CI-CD-bot/pull/40" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">PR #40, merged</a>); now building the report layout for the bot's comment (PR #54)</li>
+            <li>Worked in a Jest-tested codebase with Octokit, GitHub Actions toolkit, and a CI workflow on every PR</li>
+          </ul>
+        </div>
+        <div class="tl-item fade-in-up">
+          <div class="tl-date">Dec 2024 – Feb 2025</div>
+          <div class="tl-title">Software Engineer <span class="tl-badge">Internship</span></div>
+          <div class="tl-company">Omny-Idealabs · Hyderabad, India</div>
+          <ul class="tl-list">
+            <li>Improved load times by <strong style="color:var(--cyan)">90%</strong> through front-end optimization with HTML, CSS, and JavaScript</li>
+            <li>Reduced cross-platform interface issues by <strong style="color:var(--cyan)">75%</strong> through thorough compatibility testing</li>
+            <li>Increased user engagement by <strong style="color:var(--cyan)">30%</strong> by integrating client-facing API tools and UI/UX improvements</li>
+          </ul>
+        </div>
+        <div class="tl-item fade-in-up">
+          <div class="tl-date">Aug 2024 – May 2025</div>
+          <div class="tl-title">IT Support Specialist</div>
+          <div class="tl-company">Fraser International College · Burnaby, BC</div>
+          <ul class="tl-list">
+            <li>Front-line IT help desk for <strong style="color:var(--cyan)">300+ students and staff</strong>: multi-factor authentication, student ID creation, and account setup</li>
+            <li>Configured 2FA for 150+ new university accounts each intake</li>
+            <li>Kept Eduroam connectivity working across campuses; troubleshot faculty laptops and classroom projectors</li>
+            <li>Worked with SFU IT to track and escalate recurring account errors so student records stayed accurate</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="exp-panel" id="panel-other">
+      <div class="timeline">
+        <div class="tl-item fade-in-up">
+          <div class="tl-date">Sep 2026 – Present</div>
+          <div class="tl-title">Barista</div>
+          <div class="tl-company">Blenz Coffee · Vancouver, BC</div>
+          <ul class="tl-list">
+            <li>Work the morning rush on a team of 4 serving roughly <strong style="color:var(--cyan)">100 customers an hour</strong> (about 25 orders each) at a campus store where the queue never really stops</li>
+            <li>Started with no experience and trained up to <strong style="color:var(--cyan)">opening and closing the store</strong>, the full hot and cold menu, and running the POS</li>
+          </ul>
+        </div>
+        <div class="tl-item fade-in-up">
+          <div class="tl-date">Jan 2026 – Sep 2026</div>
+          <div class="tl-title">External Affairs Executive</div>
+          <div class="tl-company">SFU Badminton Club · Burnaby, BC</div>
+          <ul class="tl-list">
+            <li>Organized an inter-campus tournament between SFU Surrey and SFU Burnaby with <strong style="color:var(--cyan)">78 participants</strong>, owning scheduling, logistics and prizes end to end under a fixed deadline</li>
+            <li>Cold-emailed 60–70 businesses and clubs for sponsorship, <strong style="color:var(--cyan)">landing a title sponsor</strong> who covered drinks and the entire prize budget</li>
+            <li>Worked with the club's finance and events teams on planning and budgeting, and kept following up through the ghosting that makes up most of outreach</li>
+          </ul>
+        </div>
+        <div class="tl-item fade-in-up">
+          <div class="tl-date">Jun 2025 – Jun 2026</div>
+          <div class="tl-title">Guidance Advisor</div>
+          <div class="tl-company">Fraser International College · Burnaby, BC</div>
+          <ul class="tl-list">
+            <li>Advised <strong style="color:var(--cyan)">10–25 students a week</strong> across a 13-month term on course planning, degree requirements and career direction, and pointed them to the right resources when a question fell outside academics</li>
+            <li>Ran a scam awareness campaign attended by <strong style="color:var(--cyan)">40+ students</strong> after a student I advised lost $12,000, turning one case into prevention for everyone else</li>
+            <li>Documented every consultation so a returning student's history was already there for my supervisors when they came back</li>
+          </ul>
+        </div>
+        <div class="tl-item fade-in-up">
+          <div class="tl-date">Dec 2024 – May 2025</div>
+          <div class="tl-title">Community Transition Program Manager</div>
+          <div class="tl-company">Fraser International College · Burnaby, BC</div>
+          <ul class="tl-list">
+            <li>Ran orientation for roughly <strong style="color:var(--cyan)">300 incoming students a semester</strong> as one of several managers, designing 6–8 new icebreakers and team-building activities per intake</li>
+            <li>Interviewed and selected <strong style="color:var(--cyan)">30 orientation leaders from 60 applicants</strong>, then prepared and delivered their training ahead of each intake</li>
+            <li>Planned for the day going wrong with weather and injury contingencies, and ran pre-arrival online workshops, move-in day support and the campus tour route</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="exp-panel" id="panel-athletics">
+      <div class="timeline">
+        <div class="tl-item fade-in-up">
+          <div class="tl-date">Sep 2025 – Present</div>
+          <div class="tl-title">Competitive Badminton Athlete</div>
+          <div class="tl-company">SFU Badminton Club · Burnaby, BC</div>
+          <ul class="tl-list">
+            <li>Won an inter-institution tournament against <strong style="color:var(--cyan)">BCIT and KPU</strong> while training and competing alongside a full course load</li>
+          </ul>
+        </div>
+        <div class="tl-item fade-in-up">
+          <div class="tl-date">Aug 2021 – Sep 2023</div>
+          <div class="tl-title">Competitive Badminton Athlete <span class="tl-badge">🥇 Champion</span></div>
+          <div class="tl-company">Al Nasr Club · Riyadh, Saudi Arabia</div>
+          <ul class="tl-list">
+            <li>Ranked <strong style="color:var(--cyan)">3rd in Saudi Arabia</strong> in the Under-19 category</li>
+            <li>Won the <strong style="color:var(--cyan)">National Saudi Youth Premier Badminton League</strong>, competing against 50+ clubs and 100+ players</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <p class="section-label">Projects</p>
+    <h2 class="section-title">Things I've <em>built</em></h2>
+    <div class="proj-filters">
+      <button type="button" class="filter-btn active" data-filter="all">All</button>
+      <button type="button" class="filter-btn" data-filter="ml">🤖 ML / AI</button>
+      <button type="button" class="filter-btn" data-filter="fullstack">⚡ Full-Stack</button>
+      <button type="button" class="filter-btn" data-filter="frontend">🎨 Frontend</button>
+      <button type="button" class="filter-btn" data-filter="systems">⚙️ Systems</button>
+    </div>
+    <div class="projects-grid">
+
+      <div class="proj-card featured fade-in-up" data-tags="fullstack frontend">
+        <div class="proj-header">
+          <div class="proj-icon proj-emoji" aria-hidden="true">🌙</div>
+          <div class="proj-badges"><span class="proj-badge badge-winner">🚀 NASA Space Apps</span><span class="proj-badge badge-frontend">3D / Science</span></div>
+        </div>
+        <div class="proj-title">Rimlight Navigator — Lunar Landing Site Navigator</div>
+        <div class="proj-meta">NASA Space Apps Challenge 2026 · Solo · Nov 2026</div>
+        <div class="proj-desc">Pick a spot on the Moon and a date, and see whether a lander would have <strong style="color:var(--cyan)">sunlight for power and a line of sight to Earth</strong>, computed against the real terrain skyline from NASA LOLA laser-altimeter data. Casts 720 rays × 300 km per site with lunar curvature, rotates the Sun and Earth into the Moon's frame including libration, and is <strong style="color:var(--cyan)">validated against NASA JPL Horizons (worst error 0.004°)</strong>. A search of the whole south pole found two sites with power and Earth contact ~60% of the year, vs 49% for the best official candidate. 160 Vitest tests, 100% coverage of the physics core, CI on every push.</div>
+        <div class="proj-tech">
+          <span class="tech-tag">JavaScript</span><span class="tech-tag">Three.js</span><span class="tech-tag">Astronomy Engine</span><span class="tech-tag">Python</span><span class="tech-tag">NASA LOLA</span><span class="tech-tag">Vite</span><span class="tech-tag">Vitest</span><span class="tech-tag">GitHub Actions</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://rimlight-navigator.vercel.app" target="_blank" rel="noopener noreferrer" class="proj-link">🌐 Live App ↗</a>
+          <a href="https://youtu.be/YkNO_n1ZwcA" target="_blank" rel="noopener noreferrer" class="proj-link">▶ Demo Video ↗</a>
+          <a href="https://github.com/MujtabaF/rimlight-navigator" target="_blank" rel="noopener noreferrer" class="proj-link">⌥ GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="proj-card fade-in-up" data-tags="ml fullstack">
+        <div class="proj-header">
+          <div class="proj-icon proj-emoji" aria-hidden="true">🌍</div>
+          <div class="proj-badges"><span class="proj-badge badge-winner">🏆 1st Place</span><span class="proj-badge badge-ml">ML</span></div>
+        </div>
+        <div class="proj-title">ClimaZone AI — Renewable Energy Forecasting Platform</div>
+        <div class="proj-meta">DSSS DataJam 2025 Hackathon · Oct 2025</div>
+        <div class="proj-desc">AI-driven forecasting platform predicting solar, wind, and hydro energy potential for <strong style="color:var(--cyan)">231 Canadian cities</strong>. Processed 1B+ global climate records down to 103k Canadian data points. Achieved <strong style="color:var(--cyan)">94% forecast accuracy</strong> with an ensemble of Prophet + XGBoost models, reducing RMSE by 62% and MAE by 69%.</div>
+        <div class="proj-tech">
+          <span class="tech-tag">Python</span><span class="tech-tag">XGBoost</span><span class="tech-tag">Prophet</span>
+          <span class="tech-tag">Streamlit</span><span class="tech-tag">Plotly</span><span class="tech-tag">Pandas</span>
+          <span class="tech-tag">Scikit-Learn</span><span class="tech-tag">R</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/MujtabaF/Data-Jam" target="_blank" rel="noopener noreferrer" class="proj-link">⌥ GitHub ↗</a>
+          <a href="https://github.com/MujtabaF/Enerlytics" target="_blank" rel="noopener noreferrer" class="proj-link">📊 Dashboard Code ↗</a>
+        </div>
+      </div>
+
+      <div class="proj-card fade-in-up" data-tags="ml fullstack frontend">
+        <div class="proj-header">
+          <div class="proj-icon proj-emoji" aria-hidden="true">📚</div>
+          <div class="proj-badges"><span class="proj-badge badge-ml">GenAI</span><span class="proj-badge badge-fullstack">Team Lead</span></div>
+        </div>
+        <div class="proj-title">LockedIn — AI Study Sidekick</div>
+        <div class="proj-meta">Digital Sidekick Hackathon · Nov 2026</div>
+        <div class="proj-desc">Connect Canvas or upload a syllabus and slides, and Jepi the mascot picks <strong style="color:var(--cyan)">what to study today</strong>, weighted by what hurts your grade most. Prove it with Gemini-generated quizzes, a written explanation, or by <strong style="color:var(--cyan)">saying it out loud</strong> (ElevenLabs speech-to-text, then AI-graded). Streaks, streak shields and a grade-weighted mastery score. I led the team and owned the AI + serverless backend.</div>
+        <div class="proj-tech">
+          <span class="tech-tag">React</span><span class="tech-tag">Vite</span><span class="tech-tag">Tailwind</span><span class="tech-tag">Gemini API</span><span class="tech-tag">ElevenLabs</span><span class="tech-tag">Canvas LMS API</span><span class="tech-tag">Vercel Serverless</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://lockedin-seven-xi.vercel.app/?demo" target="_blank" rel="noopener noreferrer" class="proj-link">🌐 Live App ↗</a>
+          <a href="https://github.com/MujtabaF/LockedIn" target="_blank" rel="noopener noreferrer" class="proj-link">⌥ GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="proj-card fade-in-up" data-tags="ml">
+        <div class="proj-header">
+          <div class="proj-icon proj-emoji" aria-hidden="true">😴</div>
+          <div class="proj-badges"><span class="proj-badge badge-ml">Computer Vision</span></div>
+        </div>
+        <div class="proj-title">Driver Drowsiness Detection</div>
+        <div class="proj-meta">Personal Project · Oct 2026</div>
+        <div class="proj-desc">Real-time webcam fatigue detector combining two CNNs: eye state (<strong style="color:var(--cyan)">98.6% accuracy</strong>, 99.1% of closed eyes caught) and yawning (<strong style="color:var(--cyan)">89.7%</strong>). OpenCV Haar cascades locate face and eyes, both cues feed one rolling fatigue score, and an alarm fires past a threshold. Includes an evaluation script with confusion matrices and ROC curves.</div>
+        <div class="proj-tech">
+          <span class="tech-tag">Python</span><span class="tech-tag">TensorFlow/Keras</span><span class="tech-tag">OpenCV</span><span class="tech-tag">CNN</span><span class="tech-tag">scikit-learn</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/MujtabaF/driver-drowsiness-detection" target="_blank" rel="noopener noreferrer" class="proj-link">⌥ GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="proj-card fade-in-up" data-tags="ml">
+        <div class="proj-header">
+          <div class="proj-icon proj-emoji" aria-hidden="true">💾</div>
+          <div class="proj-badges"><span class="proj-badge badge-ml">Data Mining</span></div>
+        </div>
+        <div class="proj-title">Preempting Hard Drive Failures</div>
+        <div class="proj-meta">CMPT 459 · SFU · Fall 2026 · Team of 3</div>
+        <div class="proj-desc">Predicting hard drive failures 3–30 days ahead from Backblaze SMART telemetry. I owned the Random Forest, hierarchical clustering and Elliptic Envelope work: tuned with 5-fold StratifiedGroupKFold by drive serial to avoid leakage, the RF reached <strong style="color:var(--cyan)">0.92 ROC-AUC</strong> and <strong style="color:var(--cyan)">caught 54 of 62 failing drives</strong> a week ahead on held-out months.</div>
+        <div class="proj-tech">
+          <span class="tech-tag">Python</span><span class="tech-tag">scikit-learn</span><span class="tech-tag">Random Forest</span><span class="tech-tag">Pandas</span><span class="tech-tag">Jupyter</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/MujtabaF/preempting-drive-failures" target="_blank" rel="noopener noreferrer" class="proj-link">⌥ GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="proj-card fade-in-up" data-tags="ml">
+        <div class="proj-header">
+          <div class="proj-icon proj-emoji" aria-hidden="true">🩺</div>
+          <div class="proj-badges"><span class="proj-badge badge-ml">Deep Learning</span></div>
+        </div>
+        <div class="proj-title">Stone-See (KidneyNet)</div>
+        <div class="proj-meta">CMPT 340 · SFU · 2025</div>
+        <div class="proj-desc">Binary image classifier for kidney stone detection from CT scans using ResNet-18. Full pipeline: custom data augmentation, weighted CrossEntropy loss, Flask inference API, and Next.js upload UI. Sensitivity-optimized inference threshold for clinical safety.</div>
+        <div class="proj-tech">
+          <span class="tech-tag">PyTorch</span><span class="tech-tag">ResNet-18</span><span class="tech-tag">Flask</span>
+          <span class="tech-tag">Next.js</span><span class="tech-tag">scikit-learn</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/MujtabaF/Kidney-Net" target="_blank" rel="noopener noreferrer" class="proj-link">⌥ GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="proj-card fade-in-up" data-tags="fullstack">
+        <div class="proj-header">
+          <div class="proj-icon proj-emoji" aria-hidden="true">🤖</div>
+          <div class="proj-badges"><span class="proj-badge badge-fullstack">Open Source</span><span class="proj-badge badge-ml">LLM</span></div>
+        </div>
+        <div class="proj-title">GitHub Bot + CI/CD</div>
+        <div class="proj-meta">SFU OS DEV · Fall 2026</div>
+        <div class="proj-desc">Open-source GitHub Action that uses an LLM to summarize PRs, post review comments, and explain failed CI builds. I contributed the <strong style="color:var(--cyan)">single self-updating bot comment</strong> (merged) and am building the comment report layout.</div>
+        <div class="proj-tech">
+          <span class="tech-tag">TypeScript</span><span class="tech-tag">Node.js</span><span class="tech-tag">GitHub Actions</span><span class="tech-tag">Octokit</span><span class="tech-tag">Jest</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/sfuosdev/Github-CI-CD-bot" target="_blank" rel="noopener noreferrer" class="proj-link">⌥ GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="proj-card fade-in-up" data-tags="ml">
+        <div class="proj-header">
+          <div class="proj-icon proj-emoji" aria-hidden="true">🗓️</div>
+          <div class="proj-badges"><span class="proj-badge badge-ml">AI Agent</span><span class="proj-badge badge-frontend">In Progress</span></div>
+        </div>
+        <div class="proj-title">Syllabus Copilot</div>
+        <div class="proj-meta">Personal Project · 2026</div>
+        <div class="proj-desc">AI agent that reads course syllabi, extracts every deadline and exam into validated Pydantic models, and will build a study schedule in your calendar. <strong style="color:var(--cyan)">Model-agnostic via LiteLLM</strong> (Gemini, Groq, Ollama), tools exposed over <strong style="color:var(--cyan)">MCP</strong>, pgvector for RAG, and a hand-labelled eval set to measure every change.</div>
+        <div class="proj-tech">
+          <span class="tech-tag">Python</span><span class="tech-tag">LiteLLM</span><span class="tech-tag">MCP</span><span class="tech-tag">Pydantic</span><span class="tech-tag">pgvector</span><span class="tech-tag">Docker</span><span class="tech-tag">pytest</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/MujtabaF/syllabus-copilot" target="_blank" rel="noopener noreferrer" class="proj-link">⌥ GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="proj-card fade-in-up proj-extra" data-tags="ml fullstack">
+        <div class="proj-header">
+          <div class="proj-icon proj-emoji" aria-hidden="true">✈️</div>
+          <div class="proj-badges"><span class="proj-badge badge-ml">GenAI</span><span class="proj-badge badge-fullstack">Full-Stack</span></div>
+        </div>
+        <div class="proj-title">Wayfarer-AI</div>
+        <div class="proj-meta">Personal Project · Jan 2026</div>
+        <div class="proj-desc">Smart budget optimizer for vibe-based travel planning. Integrates Google Gemini Flash for generative hotel/restaurant/activity recommendations with graceful fallback to 100+ country static JSON datasets. FastAPI backend with Pydantic v2 models and budget breakdown logic.</div>
+        <div class="proj-tech">
+          <span class="tech-tag">FastAPI</span><span class="tech-tag">Gemini AI</span><span class="tech-tag">Pydantic</span>
+          <span class="tech-tag">Python</span><span class="tech-tag">Vanilla JS</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/MujtabaF" target="_blank" rel="noopener noreferrer" class="proj-link">⌥ GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="proj-card fade-in-up proj-extra" data-tags="ml fullstack">
+        <div class="proj-header">
+          <div class="proj-icon proj-emoji" aria-hidden="true">🤝</div>
+          <div class="proj-badges"><span class="proj-badge badge-ml">ML</span><span class="proj-badge badge-fullstack">Full-Stack</span></div>
+        </div>
+        <div class="proj-title">Neura-Linker</div>
+        <div class="proj-meta">Personal Project · 2025</div>
+        <div class="proj-desc">Hybrid student matcher combining Node.js (Express + Google Sheets), Python Flask, and KMeans clustering. Weighted Jaccard similarity across 12 profile fields with diversity enforcement. Configurable via a single config.py — business rules as data.</div>
+        <div class="proj-tech">
+          <span class="tech-tag">Flask</span><span class="tech-tag">Node.js</span><span class="tech-tag">KMeans</span>
+          <span class="tech-tag">Pandas</span><span class="tech-tag">Sheets API</span><span class="tech-tag">Nodemailer</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/MujtabaF/Neura-Linker" target="_blank" rel="noopener noreferrer" class="proj-link">⌥ GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="proj-card fade-in-up proj-extra" data-tags="systems">
+        <div class="proj-header">
+          <div class="proj-icon proj-emoji" aria-hidden="true">🐇</div>
+          <div class="proj-badges"><span class="proj-badge badge-systems">Java / Game</span></div>
+        </div>
+        <div class="proj-title">VantaManji: The Midnight Forest</div>
+        <div class="proj-meta">CMPT 276 · SFU · Spring 2026 · Team of 4</div>
+        <div class="proj-desc">A 2D tile-based maze game in Java 25 with libGDX: guide a rabbit through 7 procedurally generated levels, collecting food for energy while avoiding bears and thorns. Clean model–engine–UI split, sprite animation, pause/end screens, and JUnit 5 + Mockito tests with JaCoCo coverage, built with Maven.</div>
+        <div class="proj-tech">
+          <span class="tech-tag">Java 25</span><span class="tech-tag">libGDX</span><span class="tech-tag">Maven</span><span class="tech-tag">JUnit 5</span><span class="tech-tag">Mockito</span><span class="tech-tag">JaCoCo</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://youtu.be/yvJcZirrg4o" target="_blank" rel="noopener noreferrer" class="proj-link">▶ Trailer ↗</a>
+          <a href="https://github.com/MujtabaF/VantaManji" target="_blank" rel="noopener noreferrer" class="proj-link">⌥ GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="proj-card fade-in-up proj-extra" data-tags="fullstack">
+        <div class="proj-header">
+          <div class="proj-icon proj-emoji" aria-hidden="true">⚽</div>
+          <div class="proj-badges"><span class="proj-badge badge-fullstack">Database</span></div>
+        </div>
+        <div class="proj-title">ScoutIQ — Football Scouting System</div>
+        <div class="proj-meta">Database Project · 2026</div>
+        <div class="proj-desc">Full-stack scouting app for players, scout evaluations, teams, contracts and sponsors on a normalized SQL Server schema. Flask/Jinja forms for CRUD, joins, group-by reports and read-only custom queries, with T-SQL triggers enforcing business rules and writing an audit log. Parameterized queries throughout.</div>
+        <div class="proj-tech">
+          <span class="tech-tag">Python</span><span class="tech-tag">Flask</span><span class="tech-tag">SQL Server</span><span class="tech-tag">T-SQL</span><span class="tech-tag">Jinja</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/MujtabaF/Scout-IQ" target="_blank" rel="noopener noreferrer" class="proj-link">⌥ GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="proj-card fade-in-up proj-extra" data-tags="systems fullstack">
+        <div class="proj-header">
+          <div class="proj-icon proj-emoji" aria-hidden="true">🌡️</div>
+          <div class="proj-badges"><span class="proj-badge badge-systems">IoT</span><span class="proj-badge badge-fullstack">Full-Stack</span></div>
+        </div>
+        <div class="proj-title">Dome City Temperature Control</div>
+        <div class="proj-meta">Embedded Project · 2026</div>
+        <div class="proj-desc">Arduino UNO controller with Emergency and Comfort modes driving a fan relay and heating pad from a DHT22 sensor, with status LEDs and sensor-fault safety. A FastAPI backend reads the serial port and streams live data over WebSockets to a React dashboard for monitoring and control.</div>
+        <div class="proj-tech">
+          <span class="tech-tag">C++</span><span class="tech-tag">Arduino</span><span class="tech-tag">FastAPI</span><span class="tech-tag">WebSockets</span><span class="tech-tag">React</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/MujtabaF/Dome-Sweet-Dome" target="_blank" rel="noopener noreferrer" class="proj-link">⌥ GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="proj-card fade-in-up proj-extra" data-tags="fullstack frontend">
+        <div class="proj-header">
+          <div class="proj-icon proj-emoji" aria-hidden="true">🚨</div>
+          <div class="proj-badges"><span class="proj-badge badge-fullstack">GIS</span></div>
+        </div>
+        <div class="proj-title">Emergency Reporting Service</div>
+        <div class="proj-meta">CMPT 272 · SFU · Sep 2024</div>
+        <div class="proj-desc">Interactive map-based incident reporting system. Citizens submit reports with Leaflet.js markers, photo uploads, and OPEN/RESOLVED workflow. Excel export via SheetJS, localStorage persistence, and admin auth gate. Built with 4-person team.</div>
+        <div class="proj-tech">
+          <span class="tech-tag">JavaScript</span><span class="tech-tag">Leaflet.js</span><span class="tech-tag">SheetJS</span>
+          <span class="tech-tag">HTML/CSS</span><span class="tech-tag">Nominatim</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/MujtabaF/Emergency-Reporting-Service" target="_blank" rel="noopener noreferrer" class="proj-link">⌥ GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="proj-card fade-in-up proj-extra" data-tags="frontend">
+        <div class="proj-header">
+          <div class="proj-icon proj-emoji" aria-hidden="true">🚗</div>
+          <div class="proj-badges"><span class="proj-badge badge-frontend">Frontend</span></div>
+        </div>
+        <div class="proj-title">Elite Driving School Website</div>
+        <div class="proj-meta">Personal Project · 2024</div>
+        <div class="proj-desc">Static marketing and booking site with zero build-step. Features mobile-first nav, FAQ accordion, smooth scroll, Australian phone formatter, and Google Sheets integration via Apps Script. Intersection Observer card animations throughout.</div>
+        <div class="proj-tech">
+          <span class="tech-tag">HTML5</span><span class="tech-tag">CSS3</span><span class="tech-tag">Vanilla JS</span>
+          <span class="tech-tag">Apps Script</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://driving-school-website-cyan.vercel.app" target="_blank" rel="noopener noreferrer" class="proj-link">🌐 Live Site ↗</a>
+          <a href="https://github.com/MujtabaF/Driving-School-Website" target="_blank" rel="noopener noreferrer" class="proj-link">⌥ GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="proj-card fade-in-up proj-extra" data-tags="ml">
+        <div class="proj-header">
+          <div class="proj-icon proj-emoji" aria-hidden="true">✋</div>
+          <div class="proj-badges"><span class="proj-badge badge-ml">Computer Vision</span></div>
+        </div>
+        <div class="proj-title">Finger Calculator</div>
+        <div class="proj-meta">Personal Project · Aug 2026</div>
+        <div class="proj-desc">A webcam calculator you operate with your hands: show fingers for the first number, the operator and the second number. MediaPipe hand landmarks count fingers on both hands; holding still for 5 seconds confirms each step.</div>
+        <div class="proj-tech">
+          <span class="tech-tag">Python</span><span class="tech-tag">MediaPipe</span><span class="tech-tag">OpenCV</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/MujtabaF/finger-calculator" target="_blank" rel="noopener noreferrer" class="proj-link">⌥ GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="proj-card fade-in-up proj-extra" data-tags="systems">
+        <div class="proj-header">
+          <div class="proj-icon proj-emoji" aria-hidden="true">🎵</div>
+          <div class="proj-badges"><span class="proj-badge badge-systems">C++ / DSA</span></div>
+        </div>
+        <div class="proj-title">Playlist Management System</div>
+        <div class="proj-meta">CMPT 225 · SFU · Nov 2024</div>
+        <div class="proj-desc">Singly linked list playlist in C++ with custom destructor, Rule of Three (copy ctor, assignment op, dtor), and O(n) insert/remove/swap. Handles 1,000+ songs with 100% memory-leak-free cleanup and 60% code complexity reduction through modular design.</div>
+        <div class="proj-tech">
+          <span class="tech-tag">C++</span><span class="tech-tag">Data Structures</span><span class="tech-tag">OOP</span>
+          <span class="tech-tag">Dynamic Memory</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/MujtabaF/Playlist" target="_blank" rel="noopener noreferrer" class="proj-link">⌥ GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="proj-card fade-in-up proj-extra" data-tags="systems">
+        <div class="proj-header">
+          <div class="proj-icon proj-emoji" aria-hidden="true">🏥</div>
+          <div class="proj-badges"><span class="proj-badge badge-systems">C++ / OOP</span></div>
+        </div>
+        <div class="proj-title">Hospital Management System</div>
+        <div class="proj-meta">Personal Project · Sep 2024</div>
+        <div class="proj-desc">Console-based C++ hospital admin prototype managing bed allocation (private/semi/general), patient billing with itemized discharge receipts, and visit history with time_t logging. Full OOP with Hospital and Patient classes.</div>
+        <div class="proj-tech">
+          <span class="tech-tag">C++</span><span class="tech-tag">OOP</span><span class="tech-tag">STL Vectors</span>
+          <span class="tech-tag">System Design</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/MujtabaF/Hospital-Management-System" target="_blank" rel="noopener noreferrer" class="proj-link">⌥ GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="proj-card fade-in-up proj-extra" data-tags="systems">
+        <div class="proj-header">
+          <div class="proj-icon proj-emoji" aria-hidden="true">🥚</div>
+          <div class="proj-badges"><span class="proj-badge badge-systems">Python</span></div>
+        </div>
+        <div class="proj-title">Egg Catcher Game</div>
+        <div class="proj-meta">Personal Project · Jan 2023</div>
+        <div class="proj-desc">Interactive Python game with Tkinter Canvas. Eggs spawn randomly and fall; player moves arc-shaped catcher via keyboard. Progressive difficulty (0.95× timer decay per catch), AABB collision, itertools.cycle color animation.</div>
+        <div class="proj-tech">
+          <span class="tech-tag">Python</span><span class="tech-tag">Tkinter</span><span class="tech-tag">Game Dev</span>
+          <span class="tech-tag">Event Loop</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/MujtabaF/Egg-Catcher" target="_blank" rel="noopener noreferrer" class="proj-link">⌥ GitHub ↗</a>
+        </div>
+      </div>
+
+    </div>
+    <div class="proj-more-wrap">
+      <button type="button" class="btn btn-outline" id="projMore" aria-expanded="false">Show all projects ↓</button>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <p class="section-label">Skills</p>
+    <h2 class="section-title">My <em>toolkit</em></h2>
+    <div class="skills-layout">
+      <div>
+        <div class="skill-group">
+          <div class="skill-group-title">// languages</div>
+          <div class="skill-chips">
+            <span class="skill-chip"><img src="icons/python.svg" alt="" class="skill-chip-icon">Python</span>
+            <span class="skill-chip"><img src="icons/cplusplus.svg" alt="" class="skill-chip-icon">C++</span>
+            <span class="skill-chip"><img src="icons/javascript.svg" alt="" class="skill-chip-icon">JavaScript</span>
+            <span class="skill-chip"><img src="icons/typescript.svg" alt="" class="skill-chip-icon">TypeScript</span>
+            <span class="skill-chip"><img src="icons/java.svg" alt="" class="skill-chip-icon">Java</span>
+            <span class="skill-chip"><img src="icons/mysql.svg" alt="" class="skill-chip-icon icon-tile">SQL</span>
+            <span class="skill-chip"><img src="icons/bash.svg" alt="" class="skill-chip-icon icon-mono">Bash</span>
+            <span class="skill-chip"><img src="icons/c.svg" alt="" class="skill-chip-icon">C</span>
+            <span class="skill-chip"><img src="icons/matlab.svg" alt="" class="skill-chip-icon">MATLAB</span>
+            <span class="skill-chip"><img src="icons/html5.svg" alt="" class="skill-chip-icon">HTML</span>
+            <span class="skill-chip"><img src="icons/css3.svg" alt="" class="skill-chip-icon">CSS</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-title">// frameworks & libraries</div>
+          <div class="skill-chips">
+            <span class="skill-chip"><img src="icons/react.svg" alt="" class="skill-chip-icon">React.js</span>
+            <span class="skill-chip"><img src="icons/nodejs.svg" alt="" class="skill-chip-icon">Node.js</span>
+            <span class="skill-chip"><img src="icons/flask.svg" alt="" class="skill-chip-icon icon-mono">Flask</span>
+            <span class="skill-chip"><img src="icons/fastapi.svg" alt="" class="skill-chip-icon">FastAPI</span>
+            <span class="skill-chip"><img src="icons/pytorch.svg" alt="" class="skill-chip-icon">PyTorch</span>
+            <span class="skill-chip"><img src="icons/tensorflow.svg" alt="" class="skill-chip-icon">TensorFlow</span>
+            <span class="skill-chip"><img src="icons/nextjs.svg" alt="" class="skill-chip-icon icon-mono">Next.js</span>
+            <span class="skill-chip"><img src="icons/express.svg" alt="" class="skill-chip-icon icon-mono">Express</span>
+            <span class="skill-chip"><img src="icons/pandas.svg" alt="" class="skill-chip-icon icon-tile">Pandas</span>
+            <span class="skill-chip"><img src="icons/scikitlearn.svg" alt="" class="skill-chip-icon">Scikit-Learn</span>
+            <span class="skill-chip">XGBoost</span>
+            <span class="skill-chip"><img src="icons/plotly.svg" alt="" class="skill-chip-icon">Plotly</span>
+            <span class="skill-chip"><img src="icons/keras.svg" alt="" class="skill-chip-icon">Keras</span>
+            <span class="skill-chip"><img src="icons/opencv.svg" alt="" class="skill-chip-icon">OpenCV</span>
+            <span class="skill-chip">MediaPipe</span>
+            <span class="skill-chip"><img src="icons/threejs.svg" alt="" class="skill-chip-icon icon-mono">Three.js</span>
+            <span class="skill-chip"><img src="icons/tailwindcss.svg" alt="" class="skill-chip-icon">Tailwind CSS</span>
+            <span class="skill-chip"><img src="icons/vitejs.svg" alt="" class="skill-chip-icon">Vite</span>
+            <span class="skill-chip">libGDX</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-title">// tools & platforms</div>
+          <div class="skill-chips">
+            <span class="skill-chip"><img src="icons/git.svg" alt="" class="skill-chip-icon">Git/GitHub</span>
+            <span class="skill-chip"><img src="icons/amazonwebservices.svg" alt="" class="skill-chip-icon">AWS</span>
+            <span class="skill-chip"><img src="icons/googlecloud.svg" alt="" class="skill-chip-icon">GCP</span>
+            <span class="skill-chip">Leaflet.js</span>
+            <span class="skill-chip"><img src="icons/jupyter.svg" alt="" class="skill-chip-icon">Jupyter</span>
+            <span class="skill-chip"><img src="icons/linux.svg" alt="" class="skill-chip-icon">Linux</span>
+            <span class="skill-chip"><img src="icons/vscode.svg" alt="" class="skill-chip-icon">VS Code</span>
+            <span class="skill-chip"><img src="icons/streamlit.svg" alt="" class="skill-chip-icon">Streamlit</span>
+            <span class="skill-chip"><img src="icons/docker.svg" alt="" class="skill-chip-icon">Docker</span>
+            <span class="skill-chip"><img src="icons/githubactions.svg" alt="" class="skill-chip-icon">GitHub Actions</span>
+            <span class="skill-chip"><img src="icons/vercel.svg" alt="" class="skill-chip-icon icon-mono">Vercel</span>
+            <span class="skill-chip"><img src="icons/microsoftsqlserver.svg" alt="" class="skill-chip-icon">SQL Server</span>
+            <span class="skill-chip"><img src="icons/mongodb.svg" alt="" class="skill-chip-icon">MongoDB</span>
+            <span class="skill-chip"><img src="icons/arduino.svg" alt="" class="skill-chip-icon">Arduino</span>
+            <span class="skill-chip"><img src="icons/maven.svg" alt="" class="skill-chip-icon">Maven</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-title">// ai, testing &amp; it support</div>
+          <div class="skill-chips">
+            <span class="skill-chip">Gemini API</span>
+            <span class="skill-chip">LiteLLM</span>
+            <span class="skill-chip">MCP</span>
+            <span class="skill-chip">pgvector</span>
+            <span class="skill-chip"><img src="icons/vitest.svg" alt="" class="skill-chip-icon">Vitest</span>
+            <span class="skill-chip"><img src="icons/jest.svg" alt="" class="skill-chip-icon">Jest</span>
+            <span class="skill-chip"><img src="icons/junit.svg" alt="" class="skill-chip-icon">JUnit 5</span>
+            <span class="skill-chip"><img src="icons/pytest.svg" alt="" class="skill-chip-icon">pytest</span>
+            <span class="skill-chip">2FA / Account Provisioning</span>
+            <span class="skill-chip">Hardware &amp; Network Troubleshooting</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="container">
+    <p class="section-label">Education & Achievements</p>
+    <h2 class="section-title">Academic <em>background</em></h2>
+    <div class="edu-grid">
+      <div class="edu-card fade-in-up">
+        <img class="edu-card-icon-img edu-logo-wide" src="SFU_horizontal_reversed_colour_rgb.svg" alt="Simon Fraser University logo">
+        <div class="edu-card-title">BASc Computer Science · AI &amp; IT</div>
+        <div class="edu-card-sub">Simon Fraser University · Burnaby, BC</div>
+        <div class="edu-card-date">Aug 2023 → Jun 2027</div>
+        <div style="margin-top:.8rem;"><span class="chip">Data Structures</span> <span class="chip">AI</span> <span class="chip">Systems</span></div>
+      </div>
+      <div class="edu-card fade-in-up">
+        <div class="edu-card-icon">🎓</div>
+        <div class="edu-card-title">High School Diploma — Mathematics &amp; Computer Science</div>
+        <div class="edu-card-sub">Manarat International School · Riyadh, Saudi Arabia</div>
+        <div class="edu-card-date">Sep 2022 → Jul 2023</div>
+      </div>
+      <div class="edu-card fade-in-up">
+        <img class="edu-card-icon-img edu-logo-wide" src="IBM_logo.svg" alt="IBM logo">
+        <div class="edu-card-title">IBM Python for Data Science, AI & Development</div>
+        <div class="edu-card-sub">IBM · Coursera</div>
+        <div class="edu-card-date">August 2025</div>
+      </div>
+    </div>
+    <div style="margin-top:2.5rem;">
+      <div class="skill-group-title" style="margin-bottom:1rem;">// awards & recognition</div>
+      <div class="awards-grid">
+        <div class="award-item fade-in-up"><div class="award-icon">🏆</div><div><div class="award-title">DataJam 2025 — Best Overall Project</div><div class="award-sub">DSSS Hackathon · Oct 2025</div></div></div>
+        <div class="award-item fade-in-up"><div class="award-icon">🎖️</div><div><div class="award-title">Community Engagement Award</div><div class="award-sub">Fraser International College · Aug 2025</div></div></div>
+        <div class="award-item fade-in-up"><div class="award-icon">🏅</div><div><div class="award-title">Best Overall Presentation</div><div class="award-sub">Fraser International College · Mar 2025</div></div></div>
+        <div class="award-item fade-in-up"><div class="award-icon">🥇</div><div><div class="award-title">National Saudi Youth Premier Badminton League — Champion</div><div class="award-sub">Al Nasr Club · Riyadh · 2021–2023</div></div></div>
+        <div class="award-item fade-in-up"><div class="award-icon">🏸</div><div><div class="award-title">Ranked 3rd in Saudi Arabia — Under-19 Badminton</div><div class="award-sub">Al Nasr Club · 2021–2023</div></div></div>
+        <div class="award-item fade-in-up"><div class="award-icon">🏆</div><div><div class="award-title">Inter-Institution Badminton Tournament Winner (vs BCIT &amp; KPU)</div><div class="award-sub">SFU Badminton Club · 2025–2026</div></div></div>
+      </div>
+    </div>
+    <div style="margin-top:2.5rem;">
+      <div class="skill-group-title" style="margin-bottom:1rem;">// hobbies & interests</div>
+      <div class="hobbies-row">
+        <span class="hobby-pill"><img src="badminton-svgrepo-com.svg" alt="" class="hobby-pill-icon"> Badminton (National Level)</span>
+        <span class="hobby-pill"><img src="music-svgrepo-com.svg" alt="" class="hobby-pill-icon"> Guitar & Music</span>
+        <span class="hobby-pill"><img src="dumbbell-gym-svgrepo-com.svg" alt="" class="hobby-pill-icon"> Strength Training</span>
+        <span class="hobby-pill"><img src="coffee-svgrepo-com.svg" alt="" class="hobby-pill-icon"> Café Hopping</span>
+        <span class="hobby-pill"><img src="runer-silhouette-running-fast-svgrepo-com.svg" alt="" class="hobby-pill-icon"> Running</span>
+        <span class="hobby-pill"><img src="camera-alt-2-svgrepo-com.svg" alt="" class="hobby-pill-icon"> Photography</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <p class="section-label">Contact</p>
+    <h2 class="section-title">Let's <em>connect</em></h2>
+    <p class="contact-text">Starting <strong style="color:var(--cyan)">January 2027</strong> I'm an IT Service Desk Analyst Co-op at <strong style="color:var(--cyan)">Pattison Food Group</strong>. I'm always happy to talk about future co-op terms, internships, open-source collaborations, or hackathon teams, in software engineering, ML, backend, or IT. Open to full-time after graduation too.</p>
+    <div class="contact-links">
+          <a href="mailto:mujtabaf2005@gmail.com" class="contact-link">
+            <span class="contact-link-icon">✉️</span> Email <span class="contact-link-arrow">↗</span>
+          </a>
+          <a href="tel:+17789961419" class="contact-link">
+            <span class="contact-link-icon">📱</span> Phone <span class="contact-link-arrow">↗</span>
+          </a>
+          <a href="https://www.linkedin.com/in/mujtaba-fatah-mohammed/" target="_blank" rel="noopener noreferrer" class="contact-link">
+            <span class="contact-link-icon">💼</span> LinkedIn <span class="contact-link-arrow">↗</span>
+          </a>
+          <a href="https://github.com/MujtabaF" target="_blank" rel="noopener noreferrer" class="contact-link">
+            <span class="contact-link-icon">⌥</span> GitHub <span class="contact-link-arrow">↗</span>
+          </a>
+          <a href="Mujtaba_Resume.pdf" target="_blank" rel="noopener noreferrer" class="contact-link">
+            <span class="contact-link-icon">📄</span> Resume <span class="contact-link-arrow">↗</span>
+          </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Built by <a href="https://github.com/MujtabaF" target="_blank" rel="noopener noreferrer">Mujtaba Fatah Mohammed</a> · Vancouver, BC ·
+  <a href="https://www.linkedin.com/in/mujtaba-fatah-mohammed/" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
+  <a href="https://github.com/MujtabaF" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+  <a href="https://mujtabafatah.netlify.app/" target="_blank" rel="noopener noreferrer">Portfolio</a></p>
+  <p style="margin-top:.4rem;opacity:.5;">© 2026 Mujtaba Fatah Mohammed. SFU Computing Science · Class of 2027.</p>
+</footer>
+
+<script>
+(function () {
+  const THEME_KEY = 'mujtaba-portfolio-theme';
+  const meta = document.getElementById('meta-theme-color');
+  const btn = document.getElementById('themeToggle');
+  function updateThemeLabel() {
+    if (!btn) return;
+    const light = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+    btn.setAttribute('title', light ? 'Use dark theme' : 'Use light theme');
+  }
+  updateThemeLabel();
+  btn?.addEventListener('click', () => {
+    const light = document.documentElement.getAttribute('data-theme') === 'light';
+    const next = light ? 'dark' : 'light';
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+    if (next === 'light') document.documentElement.setAttribute('data-theme', 'light');
+    else document.documentElement.removeAttribute('data-theme');
+    if (meta) meta.setAttribute('content', next === 'light' ? '#f0f5fb' : '#03080f');
+    updateThemeLabel();
+  });
+})();
+
+const navbar = document.getElementById('navbar');
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
+  updateActiveNav();
+});
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  navLinks.classList.toggle('open');
+});
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  hamburger.classList.remove('open'); navLinks.classList.remove('open');
+}));
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (!target) return;
+    e.preventDefault();
+    window.scrollTo({ top: target.offsetTop - 64, behavior: 'smooth' });
+  });
+});
+
+function updateActiveNav() {
+  const sections = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('.nav-link');
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+  links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + current));
+}
+
+function animateCounter(el) {
+  const target = parseInt(el.dataset.count, 10);
+  let cur = 0;
+  const step = Math.ceil(target / 60);
+  const timer = setInterval(() => {
+    cur = Math.min(cur + step, target);
+    el.textContent = cur;
+    if (cur >= target) {
+      el.textContent = target + (el.dataset.suffix || '');
+      clearInterval(timer);
+    }
+  }, 20);
+}
+let countersRun = false;
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in-up').forEach((el, i) => {
+  el.style.transitionDelay = (i % 4) * 0.08 + 's';
+  observer.observe(el);
+});
+
+
+const statObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting && !countersRun) {
+      countersRun = true;
+      document.querySelectorAll('[data-count]').forEach(animateCounter);
+      statObserver.disconnect();
+    }
+  });
+}, { threshold: 0.5 });
+statObserver.observe(document.querySelector('.hero-stats'));
+
+document.querySelectorAll('.exp-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.exp-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.exp-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('panel-' + tab.dataset.panel).classList.add('active');
+  });
+});
+
+document.querySelectorAll('.proj-filters .filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.proj-filters .filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    applyProjectFilter(btn.dataset.filter);
+  });
+});
+
+let projectsExpanded = false;
+const projMore = document.getElementById('projMore');
+function applyProjectFilter(filter) {
+  document.querySelectorAll('.proj-card').forEach(card => {
+    const tags = (card.dataset.tags || '').split(' ');
+    const matches = filter === 'all' || tags.includes(filter);
+    const collapsed = filter === 'all' && !projectsExpanded && card.classList.contains('proj-extra');
+    card.classList.toggle('hidden', !matches || collapsed);
+  });
+  projMore.parentElement.style.display = filter === 'all' ? '' : 'none';
+}
+projMore.addEventListener('click', () => {
+  projectsExpanded = !projectsExpanded;
+  projMore.textContent = projectsExpanded ? 'Show fewer projects ↑' : 'Show all projects ↓';
+  projMore.setAttribute('aria-expanded', projectsExpanded);
+  applyProjectFilter('all');
+  if (!projectsExpanded) document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
+});
+applyProjectFilter('all');
+
+</script>
+</body>
+</html>
